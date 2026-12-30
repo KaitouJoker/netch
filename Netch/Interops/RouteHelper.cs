@@ -10,13 +10,13 @@ namespace Netch.Interops;
 public static unsafe class RouteHelper
 {
     [DllImport("RouteHelper.bin", CallingConvention = CallingConvention.Cdecl)]
-    public static extern ulong ConvertLuidToIndex(ulong id);
+    public static extern uint ConvertLuidToIndex(ulong id);
 
     [DllImport("RouteHelper.bin", CallingConvention = CallingConvention.Cdecl)]
-    public static extern bool CreateIPv4(string address, string netmask, ulong index);
+    public static extern bool CreateIPv4(string address, string netmask, uint index);
 
     [DllImport("RouteHelper.bin", CallingConvention = CallingConvention.Cdecl)]
-    public static extern bool CreateUnicastIP(AddressFamily inet, string address, byte cidr, ulong index);
+    public static extern bool CreateUnicastIP(AddressFamily inet, string address, byte cidr, uint index);
 
     public static bool CreateUnicastIPCS(AddressFamily inet, string address, byte cidr, ulong index)
     {
@@ -100,11 +100,8 @@ public static unsafe class RouteHelper
     }
 
     [DllImport("RouteHelper.bin", CallingConvention = CallingConvention.Cdecl)]
-    public static extern bool RefreshIPTable(AddressFamily inet, ulong index);
+    public static extern bool CreateRoute(AddressFamily inet, string address, byte cidr, string gateway, uint index, int metric);
 
     [DllImport("RouteHelper.bin", CallingConvention = CallingConvention.Cdecl)]
-    public static extern bool CreateRoute(AddressFamily inet, string address, byte cidr, string gateway, ulong index, int metric);
-
-    [DllImport("RouteHelper.bin", CallingConvention = CallingConvention.Cdecl)]
-    public static extern bool DeleteRoute(AddressFamily inet, string address, byte cidr, string gateway, ulong index, int metric);
+    public static extern bool DeleteRoute(AddressFamily inet, string address, byte cidr, string gateway, uint index, int metric);
 }

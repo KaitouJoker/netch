@@ -1,0 +1,16 @@
+[package]
+name = "route_helper_rs"
+version = "0.1.0"
+edition = "2021"
+description = "Pure-Rust drop-in rewrite of Netch RouteHelper (RouteHelper.bin)"
+
+[lib]
+name = "route_helper_rs"
+crate-type = ["cdylib"]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = "symbols"
